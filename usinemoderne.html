@@ -1,0 +1,187 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usine Moderne</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: blue;
+            color: #333;
+        }
+        header {
+            background-color: #004d99;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #003366;
+            padding: 0.5rem;
+        }
+        nav a {
+            color: white;
+            padding: 0 1rem;
+            text-decoration: none;
+        }
+        .container {
+            width: 90%;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        .product-card img {
+            width: 200%;
+            height: 500px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+        .product-card h3 {
+            margin: 1rem 0;
+            padding: 0 1rem;
+        }
+        .comment-section {
+            display: none;
+            padding: 1rem;
+            border-top: 1px solid #ddd;
+        }
+        .comment-section.active {
+            display: block;
+        }
+        .comment-input {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .comment-btn {
+            background-color: #004d99;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .comments-list {
+            margin-top: 10px;
+            text-align: left;
+            list-style: none;
+            padding: 0;
+        }
+        .comments-list li {
+            background-color: #f0f0f0;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        .social-links {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background-color: #e9ecef;
+        }
+        .social-links a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #004d99;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bienvenue dans notre Usine Moderne</h1>
+        <p>Découvrez nos produits innovants</p>
+    </header>
+
+    <nav>
+        <a href="#">Accueil</a>
+        <a href="#">Produits</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <div class="container" id="products-container">
+        </div>
+
+    <div class="social-links">
+        <h3>Restons connectés</h3>
+        <p>
+            <a href="https://www.youtube.com/@LaFranceLibre24">Suivez-nous sur YouTube</a> | 
+            <a href="mailto:bamadirlineteaching@gmail.com">Ecrivez Suivez-nous par mail</a>
+        </p>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "LYON", image: "image/LYON.png" },
+            { id: 2, name: "PARISVILLE", image: "image/PARISVILLE.png" },
+            { id: 3, name: "AFRICA", image: "image/AFRICA.png" },
+            { id: 4, name: "JAPON", image: "image/JAPON.png" },
+            { id: 5, name: "LYON", image: "image/LYON.png" },
+            { id: 6, name: "PARISVILLE", image: "image/PARISVILLE.png" }
+                       ];
+
+        const productsContainer = document.getElementById('products-container');
+
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" data-product-id="${product.id}">
+                <h3>${product.name}</h3>
+                <div class="comment-section" id="comment-section-${product.id}">
+                    <h4>Commentaires</h4>
+                    <ul class="comments-list" id="comments-list-${product.id}"></ul>
+                    <textarea class="comment-input" id="comment-input-${product.id}" placeholder="Ajouter un commentaire..." rows="3"></textarea>
+                    <button class="comment-btn" onclick="addComment(${product.id})">Envoyer</button>
+                </div>
+            `;
+            productsContainer.appendChild(card);
+        });
+
+        document.querySelectorAll('.product-card img').forEach(img => {
+            img.addEventListener('click', (event) => {
+                const productId = event.target.getAttribute('data-product-id');
+                const commentSection = document.getElementById(`comment-section-${productId}`);
+                commentSection.classList.toggle('active');
+            });
+        });
+
+        function addComment(productId) {
+            const input = document.getElementById(`comment-input-${productId}`);
+            const commentText = input.value;
+            if (commentText.trim() === '') {
+                return;
+            }
+
+            const commentsList = document.getElementById(`comments-list-${productId}`);
+            const newComment = document.createElement('li');
+            newComment.textContent = commentText;
+            commentsList.appendChild(newComment);
+            input.value = '';
+        }
+    </script>
+
+</body>
+</html>
